@@ -1,0 +1,6 @@
+torch
+transformers>=4.37
+datasets
+accelerate
+einops
+sentencepiece
