@@ -56,6 +56,16 @@ def truncate_tuple_kv_cache(
     return tuple(new_past)
 
 
+def truncate_dynamic_cache(cache, window_size: int):
+    """
+    Truncate a DynamicCache to keep only the last `window_size` tokens.
+    Modifies the cache in place.
+    """
+    for layer in cache.layers:
+        if layer.get_seq_length() > window_size:
+            layer.crop(window_size)
+
+
 def crop_attention_mask(attention_mask: torch.Tensor, target_len: int) -> torch.Tensor:
     """
     Keep only the last `target_len` positions in the 1D decoder attention mask.

@@ -4,3 +4,5 @@ datasets
 accelerate
 einops
 sentencepiece
+matplotlib
+pandas
